@@ -1306,7 +1306,7 @@ static void goodix_ts_set_input_params(struct input_dev *input_dev,
 	set_bit(KEY_F9, input_dev->keybit);
 #endif
 #ifdef GOODIX_TS_GESTURE
-	set_bit(KEY_F10, input_dev->keybit);
+	set_bit(KEY_WAKEUP, input_dev->keybit);
 #endif
 
 	input_set_abs_params(input_dev, ABS_MT_POSITION_X,

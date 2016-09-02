@@ -411,9 +411,9 @@ static int gsx_gesture_ist(struct goodix_ts_core *core_data,
 		/* do resume routine */
 		ts_info("Gesture match success, resume IC");
 #ifdef GOODIX_TS_GESTURE
-		input_report_key(core_data->input_dev, KEY_F10, 1);
+		input_report_key(core_data->input_dev, KEY_WAKEUP, 1);
 		input_sync(core_data->input_dev);
-		input_report_key(core_data->input_dev, KEY_F10, 0);
+		input_report_key(core_data->input_dev, KEY_WAKEUP, 0);
 		input_sync(core_data->input_dev);
 #else
 		input_report_key(core_data->input_dev, KEY_POWER, 1);
