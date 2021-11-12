@@ -233,7 +233,7 @@ int stk_increment_init_flag = false;
 #define ALS_NAME "lightsensor-level"
 
 #define PS_NAME "proximity_front"
-#define PS_CAL_FILE_PATH      "/persist/sensors/xtalk_cal"
+#define PS_CAL_FILE_PATH      "/mnt/vendor/persist/sensors/xtalk_cal"
 #define PS_CALI_COUNT       5
 #define PS_FAR_DIFFER_VALUE   50
 
