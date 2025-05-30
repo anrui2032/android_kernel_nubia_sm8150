@@ -355,6 +355,9 @@ static void msm_restart_prepare(const char *cmd)
 	if (force_warm_reboot)
 		pr_info("Forcing a warm reset of the system\n");
 
+	if (in_panic)
+		need_warm_reset = true;
+
 #ifdef CONFIG_NUBIA_PANIC_BOOTMODE
 	printk(KERN_EMERG "nubia: %s:%d: need_warm_reset=%s dload_mode: %s\n", __func__, __LINE__, need_warm_reset == true?"true":"false", get_dload_mode()?"true":"false");
 #endif
