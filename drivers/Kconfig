@@ -227,6 +227,8 @@ source "drivers/sensors/Kconfig"
 
 source "drivers/esoc/Kconfig"
 
+source "drivers/nubia/Kconfig"
+
 source "drivers/hwmon/nubia_sensors/double_sensors/Kconfig"
 
 endmenu
