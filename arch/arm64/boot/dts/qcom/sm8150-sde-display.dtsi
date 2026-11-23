@@ -33,6 +33,8 @@
 #include "dsi-panel-sw43404-amoled-dsc-fhd-plus-cmd.dtsi"
 #include "dsi-panel-nt36850-truly-dualmipi-wqhd-cmd.dtsi"
 #include "dsi-panel-rm69299-visionox-amoled-fhd-plus-video.dtsi"
+/* add for NX629 oled */
+#include "../nubia/NX629J/dsi_r66455_1080_2340_amoled_cmd.dtsi"
 #include <dt-bindings/clock/mdss-10nm-pll-clk.h>
 
 &tlmm {
@@ -122,6 +124,21 @@
 			qcom,supply-enable-load = <857000>;
 			qcom,supply-disable-load = <0>;
 			qcom,supply-post-on-sleep = <0>;
+		};
+	};
+
+	/************add for oled power****************/
+	ztemt_dsi_panel_pwr_supply: ztemt_dsi_panel_pwr_supply {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		qcom,panel-supply-entry@0 {
+			reg = <0>;
+			qcom,supply-name = "vddio";
+			qcom,supply-min-voltage = <1800000>;
+			qcom,supply-max-voltage = <1800000>;
+			qcom,supply-enable-load = <62000>;
+			qcom,supply-disable-load = <80>;
 		};
 	};
 
@@ -449,6 +466,19 @@
 		qcom,dsi-panel = <&dsi_rm69299_visionox_amoled_video>;
 	};
 
+	/*#########add for NX629J oled start##########*/
+	dsi_r66455_1080_2340_amoled_cmd_display: qcom,dsi-display@24 {
+		label = "dsi_r66455_1080_2340_amoled_cmd_display";
+		qcom,display-type = "primary";
+
+		qcom,dsi-ctrl-num = <0>;
+		qcom,dsi-phy-num = <0>;
+		qcom,dsi-select-clocks = "mux_byte_clk0", "mux_pixel_clk0";
+
+		qcom,dsi-panel = <&dsi_r66455_1080_2340_amoled_cmd>;
+	};
+	/*#########add for NX629J oled end##########*/
+
 	sde_dsi: qcom,dsi-display-primary {
 		compatible = "qcom,dsi-display";
 		label = "primary";
@@ -482,7 +512,8 @@
 		vdd-supply = <&display_panel_avdd_eldo>;
 
 		qcom,dsi-display-list =
-			<&dsi_sharp_4k_dsc_video_display
+			<&dsi_r66455_1080_2340_amoled_cmd_display
+			&dsi_sharp_4k_dsc_video_display
 			&dsi_sharp_4k_dsc_cmd_display
 			&dsi_sharp_1080_cmd_display
 			&dsi_dual_sharp_1080_120hz_cmd_display
@@ -571,7 +602,7 @@
 };
 
 &mdss_mdp {
-	connectors = <&sde_rscc &sde_wb &sde_dp &sde_dsi &sde_dsi1>;
+	connectors = <&sde_rscc &sde_wb &sde_dsi &sde_dsi1>;
 };
 
 /* PHY TIMINGS REVISION T */
