@@ -23580,6 +23580,7 @@ static const struct snd_soc_dapm_route intercon_mi2s[] = {
 	{"SLIMBUS_0_RX Port Mixer", "TERT_MI2S_TX", "TERT_MI2S_TX"},
 	{"SLIMBUS_0_RX Port Mixer", "QUAT_MI2S_TX", "QUAT_MI2S_TX"},
 	{"SLIMBUS_0_RX Port Mixer", "QUIN_MI2S_TX", "QUIN_MI2S_TX"},
+	{"SLIMBUS_0_RX Port Mixer", "QUAT_MI2S_RX", "QUAT_MI2S_RX"},
 
 	{"AUX_PCM_RX Port Mixer", "SEC_MI2S_TX", "SEC_MI2S_TX"},
 
@@ -24573,6 +24574,11 @@ static int msm_routing_probe(struct snd_soc_platform *platform)
 
 	snd_soc_dapm_add_routes(&platform->component.dapm, intercon,
 		ARRAY_SIZE(intercon));
+
+	// added by nubia, begin
+	printk("ignore BE_OUT");
+	snd_soc_dapm_ignore_suspend(&platform->component.dapm, "BE_OUT");
+	// added by nubia, end
 
 	snd_soc_dapm_new_widgets(platform->component.dapm.card);
 
