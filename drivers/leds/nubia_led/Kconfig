@@ -1,0 +1,29 @@
+#
+# nubia led driver configuration
+#
+
+menuconfig NUBIA_LED
+	tristate "nubia led driver"
+	default n
+	help
+	  Say Y here if you have a nubia led connected
+	  to your system.
+
+	  If unsure, say N.
+
+if NUBIA_LED
+config NUBIA_LED_629
+	bool "Haptic driver for NX629J"
+	default n
+	help
+	  This option enables support for NX629J AW8695 Haptic Driver.
+
+config NUBIA_LED_627
+	bool "Haptic driver for NX627J"
+	default n
+	help
+	  This option enables support for NX627J AW8695 Haptic Driver.
+
+source "drivers/leds/nubia_led/aw22xxx/Kconfig"
+source "drivers/leds/nubia_led/aw8695/Kconfig"
+endif
