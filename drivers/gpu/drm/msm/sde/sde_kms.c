@@ -1092,7 +1092,6 @@ void sde_kms_release_splash_resource(struct sde_kms *sde_kms,
 		SDE_DEBUG("cont_splash handoff done for dpy:%d remaining:%d\n",
 				i, sde_kms->splash_data.num_splash_displays);
 		memset(splash_display, 0x0, sizeof(struct sde_splash_display));
-
 	}
 
 	/* remove the votes if all displays are done with splash */
