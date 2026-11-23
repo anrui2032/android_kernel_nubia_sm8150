@@ -889,4 +889,9 @@ config INPUT_HISI_POWERKEY
 	  To compile this driver as a module, choose M here: the
 	  module will be called hisi_powerkey.
 
+config NUBIA_DOUBLE_PWRKEY
+	tristate "Nubia separate 2 powerkey"
+	help
+	  say Y to separage the 2 powerkey for different use
+
 endif
