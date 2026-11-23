@@ -699,6 +699,18 @@ config LEDS_QTI_TRI_LED
 	  at max and each is controlled by a PWM channel used for dimming
 	  or blinking.
 
+config ZTEMT_BREATH_LEDS
+	tristate "LED support for Qualcomm Technologies, Inc. TRI_LED"
+	depends on LEDS_QTI_TRI_LED
+	help
+	  This macro just for nubia led feature
+
+config ZTEMT_LED_BRIGHTNESS_CTL
+	tristate "LED support for Qualcomm Technologies, Inc. TRI_LED"
+	depends on LEDS_QTI_TRI_LED
+	help
+	  This macro just for nubia led feature
+
 config LEDS_SYSCON
 	bool "LED support for LEDs on system controllers"
 	depends on LEDS_CLASS=y
@@ -752,7 +764,19 @@ config LEDS_QPNP_VIBRATOR_LDO
 	  peripheral found on Qualcomm Technologies, Inc. QPNP PMICs.
 	  The vibrator-ldo peripheral is capable of driving ERM vibrators.
 
+config NUBIA_LED_BLUE
+	bool "Nubia blue LED breath feature state readback"
+	depends on ZTEMT_BREATH_LEDS
+	default n
+	help
+	  Enable blue LED breath_mode state tracking and breath_feature
+	  readback in leds-qti-tri-led for nubia Red Magic devices.
+
 comment "LED Triggers"
 source "drivers/leds/trigger/Kconfig"
+
+# NUBIA LED START
+source "drivers/leds/nubia_led/Kconfig"
+# NUBIA LED END
 
 endif # NEW_LEDS
