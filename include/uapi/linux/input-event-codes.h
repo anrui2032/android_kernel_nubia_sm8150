@@ -338,6 +338,11 @@
 
 #define KEY_MICMUTE		248	/* Mute / unmute the microphone */
 
+#ifdef CONFIG_NUBIA_DOUBLE_PWRKEY
+#define KEY_LEFTPWR		249 /* Nubia left power flag */
+#define KEY_RIGHTPWR		250 /* Nubia right power flag */
+#endif
+
 /* Code 255 is reserved for special needs of AT keyboard driver */
 
 #define BTN_MISC		0x100
@@ -418,6 +423,10 @@
 #define BTN_WHEEL		0x150
 #define BTN_GEAR_DOWN		0x150
 #define BTN_GEAR_UP		0x151
+
+#ifdef CONFIG_INPUT_CS_PRESS_F61	/* add for nubia cs_press */
+#define BTN_CS_PRESS		0x152
+#endif
 
 #define KEY_OK			0x160
 #define KEY_SELECT		0x161
@@ -603,6 +612,10 @@
 #define KEY_SCREENSAVER		0x245	/* AL Screen Saver */
 #define KEY_VOICECOMMAND		0x246	/* Listening Voice Command */
 #define KEY_ASSISTANT		0x247	/* AL Context-aware desktop assistant */
+#ifdef CONFIG_NUBIA_CYPRESS_KEYBOARD_GAMEFIRE
+#define KEY_GAMEFIRE_LEFT	0x248	/* Nubia game fire key left */
+#define KEY_GAMEFIRE_RIGHT	0x249	/* Nubia game fire key right */
+#endif
 
 #define KEY_BRIGHTNESS_MIN		0x250	/* Set Brightness to Minimum */
 #define KEY_BRIGHTNESS_MAX		0x251	/* Set Brightness to Maximum */
@@ -760,6 +773,10 @@
  */
 #define ABS_RESERVED		0x2e
 
+#ifdef CONFIG_INPUT_CS_PRESS_F61	/* add for nubia cs_press */
+#define ABS_CS_PRESS_LEFT_BTN	0x29
+#define ABS_CS_PRESS_RIGHT_BTN	0x2a
+#endif
 #define ABS_MT_SLOT		0x2f	/* MT slot being modified */
 #define ABS_MT_TOUCH_MAJOR	0x30	/* Major axis of touching ellipse */
 #define ABS_MT_TOUCH_MINOR	0x31	/* Minor axis (omit if circular) */
@@ -803,6 +820,9 @@
 #define SW_MUTE_DEVICE		0x0e  /* set = device disabled */
 #define SW_PEN_INSERTED		0x0f  /* set = pen inserted */
 #define SW_MACHINE_COVER	0x10  /* set = cover closed */
+#ifdef CONFIG_NUBIA_KEYBOARD_GAMESWITCH
+#define KEY_GAME_SWITCH		0x0f
+#endif
 #define SW_MAX			0x10
 #define SW_CNT			(SW_MAX+1)
 
