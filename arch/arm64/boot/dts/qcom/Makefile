@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0
+ifneq ($(CONFIG_ARCH_NUBIA_NX627J),y)
+ifneq ($(CONFIG_ARCH_NUBIA_NX629J),y)
 ifeq ($(TARGET_BOARD_TYPE),auto)
 ifeq ($(CONFIG_BUILD_ARM64_DT_OVERLAY),y)
 	dtbo-$(CONFIG_ARCH_SM8150) += \
@@ -586,6 +588,17 @@ dtb-$(CONFIG_ARCH_SDM429W) += sdm429-wtp.dtb\
 	sda429-bg-dvt2-wtp.dtb
 endif
 
+endif
+endif
+endif
+ifeq ($(CONFIG_BUILD_ARM64_DT_OVERLAY),y)
+dtbo-$(CONFIG_ARCH_NUBIA_NX627J) += sm8150-mtp-overlay-NX627J.dtbo
+sm8150-mtp-overlay-NX627J.dtbo-base := sm8150-v2.dtb
+dtbo-$(CONFIG_ARCH_NUBIA_NX629J) += sm8150-mtp-overlay-NX629J.dtbo
+sm8150-mtp-overlay-NX629J.dtbo-base := sm8150-v2.dtb
+else
+dtb-$(CONFIG_ARCH_NUBIA_NX627J) += sm8150-v2-mtp-NX627J.dtb
+dtb-$(CONFIG_ARCH_NUBIA_NX629J) += sm8150-v2-mtp-NX629J.dtb
 endif
 
 ifeq ($(CONFIG_ARM64),y)

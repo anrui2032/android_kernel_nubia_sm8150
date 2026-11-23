@@ -162,6 +162,20 @@ config ARCH_SM8150
 	  This enables support for the SM8150 chipset. If you do not
 	  wish to build a kernel that runs on this chipset, say 'N' here.
 
+config ARCH_NUBIA_NX627J
+	bool "NX627J Board"
+	depends on ARCH_SM8150
+	help
+	  Support for the nubia Z20.
+	  which is based on QCOM SM8150 chipset.
+
+config ARCH_NUBIA_NX629J
+	bool "NX629J Board"
+	depends on ARCH_SM8150
+	help
+	  Support for the nubia Red Magic 3.
+	  which is based on QCOM SM8150 chipset.
+
 config ARCH_SDMSHRIKE
 	bool "Enable Support for Qualcomm Technologies, Inc. SDMSHRIKE"
 	depends on ARCH_QCOM

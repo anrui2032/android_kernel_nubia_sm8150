@@ -1,0 +1,11 @@
+/*
+ * nubia overwrite dts
+ */
+
+#include "usb.dtsi"
+#include "others.dtsi"
+#include "aw22xxx.dtsi"
+#include "leds.dtsi"
+#include "finger.dtsi"
+#include "neo-power.dtsi"
+#include "sensors.dtsi"
