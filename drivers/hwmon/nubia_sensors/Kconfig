@@ -1,0 +1,37 @@
+################################################# SENROS START
+menuconfig NUBIA_SENSORS
+	tristate "NUBIA SENSORS ON"
+	default n
+	help
+	  nubia sensor
+
+if NUBIA_SENSORS
+config FEATURE_NUBIA_SENSORS_LOG_ON
+	tristate "NUBIA SENSORS LOG ON"
+	depends on NUBIA_SENSORS
+	default n
+	help
+	  If you want to enable the sensor log,
+
+################################################# AMS START
+config NUBIA_SENSORS_TMD2725
+	tristate "support litehole light/prox sensor driver"
+	depends on NUBIA_SENSORS
+	default n
+	help
+	  nubia ambient&&prox device of tmd2725
+################################################# DOUBLE_SENSORS
+config NUBIA_DOUBLE_SENSORS
+	tristate "support double proximity and light sensor driver"
+	depends on NUBIA_SENSORS
+	default n
+	help
+	  nubia device of double ps and als
+################################################# SENSORS_SENS
+config NUBIA_SENSORS_SENS
+	tristate "support sensor sensitivity adjust, such as acceleration, gyrocopter etc."
+	depends on NUBIA_SENSORS
+	default n
+	help
+	  support sensor sensitivity adjust, such as acceleration, gyrocopter etc.
+endif
