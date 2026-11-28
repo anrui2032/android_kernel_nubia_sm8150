@@ -29,6 +29,7 @@
 #include <linux/gpio.h>
 
 #include "sf_ctl.h"
+#include "../fp_vendor.h"
 
 #if SF_BEANPOD_COMPATIBLE_V1
 #include "nt_smc_call.h"
@@ -739,6 +740,7 @@ static int sf_probe(sf_device_t *dev)
 	id_gpio = gpio_get_value(NUBIA_SENSORS_FP_ID_GPIO);
 	if (id_gpio) {
 		xprintk(KERN_INFO, "id_gpio = %d. It's fingerprint chip of vendor : sunwave\n", id_gpio);
+		report_fp_vendor("sunwave");
 		gpio_free(NUBIA_SENSORS_FP_ID_GPIO);
 		//auto_dev->power_on(false);
 		//sf_ctl_dev.free_gpio(&sf_ctl_dev);

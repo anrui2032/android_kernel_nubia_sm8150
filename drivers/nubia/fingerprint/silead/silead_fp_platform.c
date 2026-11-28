@@ -69,6 +69,7 @@
 #include <linux/msm_drm_notify.h>
 
 #include "silead_fp.h"
+#include "../fp_vendor.h"
 
 #define FP_DEV_NAME "silead_fp"
 #define FP_DEV_MAJOR 0	/* assigned */
@@ -1352,6 +1353,7 @@ static int silfp_probe(struct platform_device *spi)
 	id_gpio_val = gpio_get_value(NUBIA_SENSORS_FP_ID_GPIO);
 	if (!id_gpio_val) {
 		LOG_MSG_DEBUG(ERR_LOG, "id_gpio_val = %d. It's fingerprint chip of vendor : SILEAD\n", id_gpio_val);
+		report_fp_vendor("silead");
 		gpio_free(NUBIA_SENSORS_FP_ID_GPIO);
 		silfp_power_deinit(fp_dev);
 	}
