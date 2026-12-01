@@ -42,6 +42,7 @@
 #include <linux/regulator/consumer.h>
 #include "synaptics_dsx.h"
 #include "synaptics_dsx_core.h"
+#include "../touchpanel_wake_gesture.h"
 #include <linux/msm_drm_notify.h>
 #ifdef KERNEL_ABOVE_2_6_38
 #include <linux/input/mt.h>
@@ -944,6 +945,28 @@ static ssize_t synaptics_rmi4_wake_gesture_store(struct device *dev,
 
 	return count;
 }
+
+static int synaptics_wake_gesture_get(void *data)
+{
+	struct synaptics_rmi4_data *rmi4_data = data;
+
+	return rmi4_data->enable_wakeup_gesture ? 1 : 0;
+}
+
+static int synaptics_wake_gesture_set(void *data, bool enable)
+{
+	struct synaptics_rmi4_data *rmi4_data = data;
+
+	if (rmi4_data->f11_wakeup_gesture || rmi4_data->f12_wakeup_gesture)
+		rmi4_data->enable_wakeup_gesture = enable;
+
+	return 0;
+}
+
+static const struct nubia_tp_wake_gesture_ops synaptics_wake_gesture_ops = {
+	.get = synaptics_wake_gesture_get,
+	.set = synaptics_wake_gesture_set,
+};
 
 #ifdef USE_DATA_SERVER
 static ssize_t synaptics_rmi4_synad_pid_store(struct device *dev,
@@ -4716,6 +4739,7 @@ static int synaptics_rmi4_probe(struct platform_device *pdev)
 #endif
 	INIT_WORK(&rmi4_data->resume_work, synaptics_resume_work_func);
 	g_rmi4_data = rmi4_data;
+	nubia_tp_register_wake_gesture(&synaptics_wake_gesture_ops, rmi4_data);
 	pr_info("%s: end!\n", __func__);
 	return retval;
 
@@ -4795,6 +4819,8 @@ static int synaptics_rmi4_remove(struct platform_device *pdev)
 	cancel_delayed_work_sync(&rmi4_data->rb_work);
 	flush_workqueue(rmi4_data->rb_workqueue);
 	destroy_workqueue(rmi4_data->rb_workqueue);
+
+	nubia_tp_unregister_wake_gesture(&synaptics_wake_gesture_ops);
 
 	for (attr_count = 0; attr_count < ARRAY_SIZE(attrs); attr_count++) {
 		sysfs_remove_file(&rmi4_data->input_dev->dev.kobj,

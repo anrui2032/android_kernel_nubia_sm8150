@@ -27,6 +27,7 @@
 #include <linux/delay.h>
 #include <asm/atomic.h>
 #include "goodix_ts_core.h"
+#include "../touchpanel_wake_gesture.h"
 
 #define GSX_REG_GESTURE_DATA			0x4100
 #define GSX_REG_GESTURE				0x6F68
@@ -195,6 +196,27 @@ static ssize_t gsx_gesture_enable_store(struct goodix_ext_module *module,
 	return count;
 }
 
+static int goodix_wake_gesture_get(void *data)
+{
+	struct gesture_module *gsx = data;
+
+	return atomic_read(&gsx->registered) ? 1 : 0;
+}
+
+static int goodix_wake_gesture_set(void *data, bool enable)
+{
+	struct gesture_module *gsx = data;
+	ssize_t ret;
+
+	ret = gsx_gesture_enable_store(&gsx->module, enable ? "1" : "0", 1);
+	return ret < 0 ? ret : 0;
+}
+
+static const struct nubia_tp_wake_gesture_ops goodix_wake_gesture_ops = {
+	.get = goodix_wake_gesture_get,
+	.set = goodix_wake_gesture_set,
+};
+
 /**
  * gsx_gesture_data_show - show gesture data read frome IC
  *
@@ -301,6 +323,7 @@ static int gsx_gesture_init(struct goodix_ts_core *core_data,
 		}
 	}
 	gsx_gesture->kobj_initialized = 1;
+	nubia_tp_register_wake_gesture(&goodix_wake_gesture_ops, gsx_gesture);
 
 exit_gesture_init:
 	return 0;
@@ -530,6 +553,7 @@ static int __init goodix_gsx_gesture_init(void)
 static void __exit goodix_gsx_gesture_exit(void)
 {
 	ts_info("gesture module exit");
+	nubia_tp_unregister_wake_gesture(&goodix_wake_gesture_ops);
 	if (gsx_gesture->kobj_initialized)
 		kobject_put(&gsx_gesture->module.kobj);
 	kfree(gsx_gesture);
