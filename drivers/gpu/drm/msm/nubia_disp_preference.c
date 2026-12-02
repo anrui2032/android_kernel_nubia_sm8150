@@ -325,7 +325,7 @@ static ssize_t nubia_mode_store(struct kobject *kobj,
 	return size;
 }
 
-int get_nubia_mode()
+int get_nubia_mode(void)
 {
 	return nubia_disp_val.nubia_mode;
 }
@@ -430,7 +430,7 @@ static ssize_t disp_reset_store(struct kobject *kobj,
 	return size;
 }
 
-int get_disp_reset()
+int get_disp_reset(void)
 {
 	return nubia_disp_val.disp_reset;
 }
