@@ -1102,7 +1102,7 @@ int goodix_ts_gpio_power_request(struct goodix_ts_core *core_data, bool reg)
 	unsigned char buf[16];
 	ts_info("Device power on 1V8");
 	if(reg) {
-	   snprintf(buf,PAGE_SIZE,"goodix_gpio_%u\n",ts_bdata->power_gpio);
+	   snprintf(buf, sizeof(buf), "goodix_gpio_%u\n", ts_bdata->power_gpio);
 	   r = gpio_request(ts_bdata->power_gpio,buf);
 	   if(r) {
 	      ts_err("Failed to get gpio %d",
