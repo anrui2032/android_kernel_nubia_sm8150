@@ -1831,7 +1831,7 @@ static int goodix_ts_resume(struct goodix_ts_core *core_data)
  * Called by kernel during framebuffer blanck/unblank phrase
  */
  
-void aod_state_front_tp_to_suspend()
+void aod_state_front_tp_to_suspend(void)
  {
 	ts_info("front_tp ready suspend");
 	if (goodix_front_module.core_data->f_aod_mode)
