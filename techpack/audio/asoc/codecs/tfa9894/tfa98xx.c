@@ -111,7 +111,9 @@ static void tfa98xx_interrupt_enable(struct tfa98xx *tfa98xx, bool enable);
 
 static int get_profile_from_list(char *buf, int id);
 static int get_profile_id_for_sr(int id, unsigned int rate);
+#ifdef CONFIG_DEBUG_FS
 static void tfa98xxCalibration(struct tfa_device *dev, int mode);
+#endif
 
 struct tfa_device *dev1 = NULL;
 struct tfa_device *dev2 = NULL;
@@ -3027,6 +3029,7 @@ static struct bin_attribute dev_attr_reg = {
 	.write = tfa98xx_reg_write,
 };
 
+#ifdef CONFIG_DEBUG_FS
 static int write_impedance(u32 re25, int mode)
 {
 	struct file *fp;
@@ -3170,6 +3173,7 @@ static void tfa98xxCalibration(struct tfa_device *dev, int mode) {
 	/* Save the current profile */
 	tfa_dev_set_swprof(dev, (unsigned short)profile);
 }
+#endif
 
 static int tfa98xx_i2c_probe(struct i2c_client *i2c,
 			     const struct i2c_device_id *id)
