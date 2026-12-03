@@ -88,14 +88,6 @@
 		(x)->i_mode = ((x)->i_mode & S_IFMT) | 0775;\
 	} while (0)
 
-// Nubia FileObserver Begin
-#ifdef ENABLE_FILE_OBSERVER
-struct sdcardfs_file_creator {
-	uid_t uid;
-	pid_t pid;
-};
-#endif
-// Nubia FileObserver End
 /* Android 5.0 support */
 
 /* Permission mode for a specific node. Controls how file permissions
@@ -165,12 +157,6 @@ extern int sdcardfs_on_fscrypt_key_removed(struct notifier_block *nb,
 struct sdcardfs_file_info {
 	struct file *lower_file;
 	const struct vm_operations_struct *lower_vm_ops;
-	// Nubia FileObserver Begin
-#ifdef ENABLE_FILE_OBSERVER
-	struct sdcardfs_file_creator creator;
-	__u32 mask;
-#endif
-	// Nubia FileObserver End
 };
 
 struct sdcardfs_inode_data {
