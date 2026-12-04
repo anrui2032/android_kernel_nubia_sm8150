@@ -17,12 +17,14 @@
 
 /* pstore mem */
 &reserved_memory {
-	pstore_reserve_mem: pstore_reserve_mem_region@0 {
-		linux,reserve-contiguous-region;
-		linux,reserve-region;
-		linux,remove-completely;
+	ramoops@aff00000 {
+		compatible = "ramoops";
 		reg = <0x0 0xaff00000 0x0 0x100000>;
-		label = "pstore_reserve_mem";
+		no-map;
+		record-size = <0x40000>;
+		console-size = <0x40000>;
+		ftrace-size = <0x0>;
+		pmsg-size = <0x40000>;
 	};
 };
 
